@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rezky Maulana Rosa | Web Developer & Video Editor</title>
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Konfigurasi Tailwind Kustom -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-dark': '#0f172a',
+                        'brand-accent': '#6366f1', // Indigo
+                        'brand-secondary': '#ec4899', // Pink
+                        'web-color': '#06b6d4', // Cyan for Web section
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Animations */
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #6366f1, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        .portfolio-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        .hide {
+            display: none;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        .show {
+            display: block;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Nav Link Hover Effect */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #6366f1;
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Custom Styling for Laptop Mockup */
+        .laptop-screen {
+            background: #1f2937;
+            border-radius: 0.75rem 0.75rem 0 0;
+            overflow: hidden;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .laptop-base {
+            height: 0.75rem;
+            background: #4b5563;
+            border-radius: 0 0 1rem 1rem;
+            width: 110%;
+            left: -5%;
+            transform: perspective(100px) rotateX(15deg);
+            box-shadow: 0 15px 15px -3px rgba(0, 0, 0, 0.6);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-brand-dark/90 backdrop-blur-md border-b border-gray-800 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <h1 class="text-2xl font-bold font-serif italic tracking-wide">Portofolio.</h1>
+                </div>
+                
+<!-- Desktop Menu -->
+<div class="hidden md:block">
+    <div class="ml-10 flex items-baseline space-x-8">
+
+        <a href="#home" 
+           class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition">
+           Beranda
+        </a>
+
+        <a href="#reels" 
+           class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition">
+           Portofolio Video
+        </a>
+
+        <a href="#web-projects" 
+           class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition">
+           Porfolio Website
+        </a>
+
+        <a href="#portfolio" 
+           class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition">
+           Portfolio Desain
+        </a>
+
+
+        <a href="#riwayat" 
+           class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition">
+           Riwayat
+        </a>
+
+        <a href="#footer" 
+        class="bg-brand-accent hover:bg-indigo-600 text-white px-5 py-2 rounded-full text-sm font-medium transition shadow-lg shadow-indigo-500/30">
+        Hubungi Saya
+     </a>
+     
+
+    </div>
+</div>
+
+
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" onclick="toggleMobileMenu()" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-gray-900 border-b border-gray-800" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Beranda</a>
+                <a href="#services" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Layanan</a>
+                <a href="#web-projects" onclick="toggleMobileMenu()" class="text-web-color block px-3 py-2 rounded-md text-base font-medium">Website & Dev</a>
+                <a href="#reels" onclick="toggleMobileMenu()" class="text-brand-secondary block px-3 py-2 rounded-md text-base font-medium">Reels & Edukasi</a>
+                <a href="#portfolio" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Portofolio Desain</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="text-brand-accent block px-3 py-2 rounded-md text-base font-bold">Hubungi Saya</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Background Elements -->
+        <div class="absolute top-20 left-10 w-72 h-72 bg-brand-accent opacity-20 rounded-full blur-[100px]"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-brand-secondary opacity-10 rounded-full blur-[120px]"></div>
+    
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-12">
+    
+                <!-- KONTEN TEKS (KIRI) -->
+                <div class="text-center md:text-left">
+                    <p class="text-brand-accent font-semibold tracking-wider uppercase mb-2 animate-bounce">
+                        Halo, Saya
+                    </p>
+    
+                    <h1 class="text-5xl md:text-7xl font-bold mb-4 leading-tight">
+                        Rezky Maulana Rosa
+                    </h1>
+    
+                    <h2 class="text-2xl md:text-3xl font-serif italic gradient-text mb-6">
+                        Web Developer • Content Creator
+                    </h2>
+    
+                    <p class="mt-4 max-w-xl text-xl text-gray-400 mb-10">
+                        Saya fokus pada pengembangan website modern, desain grafis kreatif, pembuatan konten media sosial, dan video editing yang berorientasi pada estetika serta performa visual.
+                    </p>
+    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="sertifikat/CV.pdf" 
+                        download
+                        class="px-8 py-4 bg-white text-brand-dark font-bold rounded-full hover:bg-gray-200 transition duration-300 shadow-lg hover:shadow-xl">
+                         Download CV <i class="fas fa-download ml-2"></i>
+                     </a>
+    
+                        <a href="#contact" 
+                           class="px-8 py-4 border border-gray-600 text-white font-medium rounded-full hover:border-brand-accent hover:text-brand-accent transition duration-300">
+                            Hubungi Saya
+                        </a>
+                    </div>
+                </div>
+    
+                <!-- FOTO (KANAN) -->
+                <div class="flex justify-center md:justify-end">
+                    <div class="relative">
+                        <div class="absolute inset-0 rounded-full bg-brand-accent opacity-30 blur-2xl"></div>
+                        <img 
+                            src="images/profile.png" 
+                            alt="Foto Profil" 
+                            class="relative w-72 h-72 md:w-96 md:h-96 rounded-full object-cover border-4 border-brand-accent shadow-2xl"
+                        >
+                    </div>
+                </div>
+    
+            </div>
+        </div>
+    </section>
+    
+
+<!-- Services Section -->
+<!-- Riwayat Timeline -->
+<section id="riwayat" class="px-6 md:px-20 py-32 relative overflow-hidden bg-gradient-to-b from-[#0a1a2c] to-[#080f18] text-white">
+    <!-- Background Blur Circles -->
+    <div class="absolute top-10 left-10 w-72 h-72 bg-blue-600/20 rounded-full blur-[120px] animate-pulse"></div>
+    <div class="absolute bottom-20 right-20 w-96 h-96 bg-purple-600/15 rounded-full blur-[150px] animate-pulse"></div>
+
+    <h1 class="text-4xl md:text-5xl font-extrabold text-center mb-16">Riwayat Profesional & Akademik</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+
+        <!-- Pendidikan -->
+        <div>
+            <h2 class="text-2xl font-bold mb-8 border-b border-white/20 pb-4">📚 Pendidikan</h2>
+            <div class="relative pl-6">
+                <!-- Vertical Line -->
+                <div class="absolute left-2 top-0 bottom-0 w-1 bg-indigo-500/40"></div>
+
+                <!-- Polindra -->
+                <div class="mb-10 ml-6">
+                    <p class="text-sm text-gray-400 font-mono">2021 - 2024</p>
+                    <h4 class="text-xl font-bold mt-1 text-white">Politeknik Negeri Indramayu</h4>
+                    <p class="text-indigo-400 font-medium">Teknik Informatika</p>
+                    <span class="inline-block mt-2 text-xs font-semibold px-2 py-1 bg-indigo-50 text-indigo-600 rounded-full">Cum Laude</span>
+                </div>
+
+                <!-- SMK -->
+                <div class="mb-10 ml-6">
+                    <p class="text-sm text-gray-400 font-mono">2018 - 2020</p>
+                    <h4 class="text-xl font-bold mt-1 text-white">SMKN 1 Jatibarang</h4>
+                    <p class="text-indigo-400 font-medium">Jurusan Multimedia</p>
+                </div>
+
+                <!-- MTsN 9 Indramayu -->
+                <div class="mb-10 ml-6">
+                    <p class="text-sm text-gray-400 font-mono">2015 - 2018</p>
+                    <h4 class="text-xl font-bold mt-1 text-white">MTsN 9 Indramayu</h4>
+                    <p class="text-indigo-400 font-medium">Pendidikan Umum</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pelatihan & Sertifikasi -->
+        <div>
+            <h2 class="text-2xl font-bold mb-8 border-b border-white/20 pb-4">🏅 Pelatihan & Sertifikasi</h2>
+            <div class="relative pl-6">
+                <div class="absolute left-2 top-0 bottom-0 w-1 bg-red-500/40"></div>
+
+                <!-- Pemasaran Digital -->
+                <div class="mb-10 ml-6">
+                    <p class="text-sm text-gray-400 font-mono">19 - 20 Mei 2025</p>
+                    <h4 class="text-xl font-bold mt-1 text-white">Pelatihan Pemasaran Digital Dasar</h4>
+                    <p class="text-red-400 font-medium">Digital Entrepreneurship Academy – Digital Talent Scholarship</p>
+                    <p class="text-sm text-gray-300 mt-1">Pelatihan intensif 13 jam meliputi kewirausahaan, model bisnis, pemasaran digital, dan pembuatan konten promosi.</p>
+                    <a href="sertifikat/pemasaran.pdf" download class="inline-block mt-2 text-xs font-semibold px-2 py-1 bg-red-50 text-red-600 rounded-full hover:bg-red-100 transition">
+                        📄 Download Sertifikat
+                    </a>
+                </div>
+
+                <!-- Video Content Creator -->
+                <div class="mb-10 ml-6">
+                    <p class="text-sm text-gray-400 font-mono">12 - 13 Juni 2025</p>
+                    <h4 class="text-xl font-bold mt-1 text-white">Video Content Creator</h4>
+                    <p class="text-red-400 font-medium">Thematic Academy – Digital Talent Scholarship</p>
+                    <p class="text-sm text-gray-300 mt-1">Pelatihan intensif 14 jam mencakup perencanaan konten, produksi video, editing, dan publikasi.</p>
+                    <a href="sertifikat/konten.pdf" download class="inline-block mt-2 text-xs font-semibold px-2 py-1 bg-red-50 text-red-600 rounded-full hover:bg-red-100 transition">
+                        📄 Download Sertifikat
+                    </a>
+                </div>
+
+                <!-- BBPVP Bandung -->
+                <div class="mb-10 ml-6">
+                    <p class="text-sm text-gray-400 font-mono">01 Sep 2025 – 26 Okt 2025</p>
+                    <h4 class="text-xl font-bold mt-1 text-white">Pembuatan Konten Visual untuk Sosial Media</h4>
+                    <p class="text-red-400 font-medium">BBPVP Bandung</p>
+                    <p class="text-sm text-gray-300 mt-1">Pelatihan 200 jam mencakup desain grafis, komposisi visual, software desain, editing video, audio, dan manajemen konten digital.</p>
+                    <a href="sertifikat/bandung.pdf" download class="inline-block mt-2 text-xs font-semibold px-2 py-1 bg-red-50 text-red-600 rounded-full hover:bg-red-100 transition">
+                        📄 Download Sertifikat
+                    </a>
+                    <span class="inline-block mt-1 text-xs font-semibold px-2 py-1 bg-red-50 text-red-600 rounded-full">200 Jam</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pengalaman Kerja -->
+        <div>
+            <h2 class="text-2xl font-bold mb-8 border-b border-white/20 pb-4">💼 Pengalaman Kerja</h2>
+            <div class="relative pl-6">
+                <div class="absolute left-2 top-0 bottom-0 w-1 bg-teal-500/40"></div>
+
+                <!-- Magang Cirebon TV -->
+                <div class="mb-10 ml-6">
+                    <p class="text-sm text-gray-400 font-mono">Jan - Mar 2019</p>
+                    <h4 class="text-xl font-bold mt-1 text-white">Cirebon TV (Magang)</h4>
+                    <p class="text-teal-400 font-medium">Assistent</p>
+                    <ul class="list-disc list-inside text-sm text-gray-300 mt-1 ml-2 space-y-1">
+                        <li>Mengelola jadwal acara TV.</li>
+                        <li>Menata dan mengoperasikan perangkat kamera siaran.</li>
+                    </ul>
+                    <a href="sertifikat/pkl.jpg" download class="inline-block mt-2 text-xs font-semibold px-2 py-1 bg-teal-50 text-teal-600 rounded-full hover:bg-teal-100 transition">
+                        📄 Download Sertifikat
+                    </a>
+                </div>
+
+                <!-- Krismell Wifi -->
+                <div class="mb-10 ml-6">
+                    <p class="text-sm text-gray-400 font-mono">Mar 2020 – Mei 2021</p>
+                    <h4 class="text-xl font-bold mt-1 text-white">Teknisi Lapangan (Kerja)</h4>
+                    <p class="text-teal-400 font-medium">Krismell Wifi</p>
+                    <ul class="list-disc list-inside text-sm text-gray-300 mt-1 ml-2 space-y-1">
+                        <li>Instalasi & konfigurasi router di lapangan.</li>
+                        <li>Pemasangan kabel jaringan di berbagai lokasi.</li>
+                    </ul>
+                </div>
+
+                <!-- Idmetafora -->
+                <div class="mb-10 ml-6">
+                    <p class="text-sm text-gray-400 font-mono">Juli - Desember 2023</p>
+                    <h4 class="text-xl font-bold mt-1 text-white">Website Developer (Magang)</h4>
+                    <p class="text-teal-400 font-medium">Idmetafora</p>
+                    <ul class="list-disc list-inside text-sm text-gray-300 mt-1 ml-2 space-y-1">
+                        <li>Mengembangkan website menggunakan CodeIgniter & Laravel.</li>
+                        <li>Berkontribusi dalam tim dari perencanaan hingga implementasi.</li>
+                    </ul>
+                </div>
+
+                <!-- Fitalenta -->
+                <div class="mb-10 ml-6">
+                    <p class="text-sm text-gray-400 font-mono">01 - 24 Oktober 2025</p>
+                    <h4 class="text-xl font-bold mt-1 text-white">Konten Kreator</h4>
+                    <p class="text-teal-400 font-medium">Fitalenta</p>
+                    <ul class="list-disc list-inside text-sm text-gray-300 mt-1 ml-2 space-y-1">
+                        <li>Mengelola akun Instagram dan TikTok Fitalenta.</li>
+                        <li>Membuat konten carousel, desain visual, dan flyer promosi.</li>
+                        <li>Meningkatkan kualitas brand melalui konten yang menarik dan konsisten.</li>
+                    </ul>
+                    <a href="sertifikat/fitalenta.pdf" download class="inline-block mt-2 text-xs font-semibold px-2 py-1 bg-teal-50 text-teal-600 rounded-full hover:bg-teal-100 transition">
+                        📄 Download Sertifikat
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Services Section -->
+<section id="services" class="py-20 bg-gray-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Judul Section -->
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Solusi Kreatif</h2>
+            <div class="h-1 w-20 bg-brand-accent mx-auto rounded"></div>
+            <p class="text-gray-400 mt-4 max-w-2xl mx-auto">
+                Menawarkan layanan digital yang membantu ide Anda menjadi karya nyata dengan dampak visual maksimal.
+            </p>
+        </div>
+
+        <!-- Grid Layanan -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+
+            <!-- Service 1: Web Development -->
+            <div class="bg-gray-800 p-8 rounded-2xl hover:-translate-y-2 transition duration-300 border border-gray-700 hover:border-web-color group">
+                <div class="w-14 h-14 bg-gray-700 rounded-lg flex items-center justify-center mb-6 text-web-color group-hover:bg-web-color group-hover:text-white transition-colors">
+                    <i class="fas fa-laptop-code text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Pengembangan Web & Aplikasi</h3>
+                <p class="text-gray-400 text-sm">
+                    Dari website company profile, landing page, hingga aplikasi web kompleks dengan login, CRUD, dan fitur interaktif.
+                </p>
+            </div>
+
+            <!-- Service 2: Video Editing -->
+            <div class="bg-gray-800 p-8 rounded-2xl hover:-translate-y-2 transition duration-300 border border-gray-700 hover:border-brand-secondary group">
+                <div class="w-14 h-14 bg-gray-700 rounded-lg flex items-center justify-center mb-6 text-brand-secondary group-hover:bg-brand-secondary group-hover:text-white transition-colors">
+                    <i class="fas fa-video text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Video Editing</h3>
+                <p class="text-gray-400 text-sm">
+                    Editing video profesional untuk YouTube, Reels/TikTok, iklan, dokumentasi event, dan promosi brand.
+                </p>
+            </div>
+
+            <!-- Service 3: Graphic Design / Carousel -->
+            <div class="bg-gray-800 p-8 rounded-2xl hover:-translate-y-2 transition duration-300 border border-gray-700 hover:border-brand-accent group">
+                <div class="w-14 h-14 bg-gray-700 rounded-lg flex items-center justify-center mb-6 text-brand-accent group-hover:bg-brand-accent group-hover:text-white transition-colors">
+                    <i class="fas fa-images text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Desain Grafis & Carousel</h3>
+                <p class="text-gray-400 text-sm">
+                    Membuat desain feed, carousel, materi promosi, branding, dan visual konten sosial media yang menarik.
+                </p>
+            </div>
+
+            <!-- Service 4: Social Media Management -->
+            <div class="bg-gray-800 p-8 rounded-2xl hover:-translate-y-2 transition duration-300 border border-gray-700 hover:border-blue-500 group">
+                <div class="w-14 h-14 bg-gray-700 rounded-lg flex items-center justify-center mb-6 text-blue-500 group-hover:bg-blue-500 group-hover:text-white transition-colors">
+                    <i class="fas fa-hashtag text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Konten Media Sosial</h3>
+                <p class="text-gray-400 text-sm">
+                    Perencanaan konten, strategi engagement, copywriting caption, dan optimasi feed sosial media.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+    <!-- =========================================================================================
+         SECTION PROYEK PENGEMBANGAN WEBSITE (NEW SECTION)
+    ========================================================================================== -->
+    <section id="web-projects" class="py-20 px-4 md:px-12 bg-dark">
+
+        <!-- Website Projects Header -->
+        <div class="flex justify-between items-end mb-8">
+            <div>
+                <h2 class="text-3xl font-display font-bold">
+                   Porfolio Web Developer
+                </h2>
+                <p class="text-slate-400 mt-2">Full Stack Developer</p>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="scrollContainer('web-scroll', -300)" 
+                    class="w-10 h-10 rounded-full border border-slate-600 hover:bg-white hover:text-dark transition-colors flex items-center justify-center">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button onclick="scrollContainer('web-scroll', 300)" 
+                    class="w-10 h-10 rounded-full border border-slate-600 hover:bg-white hover:text-dark transition-colors flex items-center justify-center">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    
+        <!-- Web Horizontal Scroll Container -->
+        <div id="web-scroll" class="flex overflow-x-auto space-x-6 pb-8 hide-scroll snap-x snap-mandatory">
+    
+            <!-- Web Card 1 -->
+            <div class="flex-none w-80 md:w-96 snap-center group relative rounded-xl overflow-hidden border border-slate-700 bg-card">
+                <div class="h-48 overflow-hidden relative">
+                    <img src="images/coffee.png"
+                        class="w-full object-cover transition-all duration-[3000ms] ease-in-out group-hover:object-bottom object-top h-full group-hover:h-auto"
+                        alt="Company Profile UMKM">
+                </div>
+                <div class="p-5">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-xl font-bold group-hover:text-secondary transition-colors">
+                            Company Profile Coffee Shop
+                        </h3>
+                        <a href="https://github.com/rezkymr17a"  class="text-xs border border-slate-500 px-2 py-1 rounded hover:bg-white hover:text-dark transition">
+                            Visit
+                        </a>
+                    </div>
+            
+                    <!-- Software -->
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <span class="text-xs bg-slate-800 px-2 py-1 rounded text-slate-300">HTML5</span>
+                        <span class="text-xs bg-slate-800 px-2 py-1 rounded text-slate-300">CSS3</span>
+                        <span class="text-xs bg-slate-800 px-2 py-1 rounded text-slate-300">Tailwind CSS</span>
+                    </div>
+            
+                    <!-- Jobdesk -->
+                    <p class="text-sm text-slate-400 border-t border-slate-700 pt-3">
+                        <strong>Jobdesk:</strong> Landing Page, Responsive Slicing, Optimasi Performa, Integrasi Konten.
+                    </p>
+                </div>
+            </div>
+            
+    
+            <!-- Web Card 2 -->
+            <div class="flex-none w-80 md:w-96 snap-center group relative rounded-xl overflow-hidden border border-slate-700 bg-card">
+                <div class="h-48 overflow-hidden relative">
+                    <img src="images/studio.jpg"
+                        class="w-full object-cover transition-all duration-[3000ms] ease-in-out group-hover:object-bottom object-top h-full group-hover:h-auto"
+                        alt="Company Profile Sekolah">
+                </div>
+                <div class="p-5">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-xl font-bold group-hover:text-secondary transition-colors">
+                            Company Profile Studio Foto
+                        </h3>
+                        <a href="https://github.com/rezkymr17a"  class="text-xs border border-slate-500 px-2 py-1 rounded hover:bg-white hover:text-dark transition">
+                            Visit
+                        </a>
+                    </div>
+            
+                    <!-- Software -->
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <span class="text-xs bg-slate-800 px-2 py-1 rounded text-slate-300">HTML5</span>
+                        <span class="text-xs bg-slate-800 px-2 py-1 rounded text-slate-300">CSS3</span>
+                        <span class="text-xs bg-slate-800 px-2 py-1 rounded text-slate-300">Tailwind CSS</span>
+                    </div>
+            
+                    <!-- Jobdesk -->
+                    <p class="text-sm text-slate-400 border-t border-slate-700 pt-3">
+                        <strong>Jobdesk:</strong> Desain UI, Implementasi Responsive, Optimasi Mobile, Setup Struktur Konten.
+                    </p>
+                </div>
+            </div>
+            
+    
+            <!-- Web Card 3 -->
+            <div class="flex-none w-80 md:w-96 snap-center group relative rounded-xl overflow-hidden border border-slate-700 bg-card">
+                <div class="h-48 overflow-hidden relative">
+                    <img src="images/travel.png"
+                        class="w-full object-cover transition-all duration-[3000ms] ease-in-out group-hover:object-bottom object-top h-full group-hover:h-auto"
+                        alt="Company Profile Travel">
+                </div>
+                <div class="p-5">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-xl font-bold group-hover:text-secondary transition-colors">
+                            Company Profile Travel
+                        </h3>
+                        <a href="https://github.com/rezkymr17a"  class="text-xs border border-slate-500 px-2 py-1 rounded hover:bg-white hover:text-dark transition">
+                            Visit
+                        </a>
+                    </div>
+            
+                    <!-- Software -->
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <span class="text-xs bg-slate-800 px-2 py-1 rounded text-slate-300">HTML5</span>
+                        <span class="text-xs bg-slate-800 px-2 py-1 rounded text-slate-300">CSS3</span>
+                        <span class="text-xs bg-slate-800 px-2 py-1 rounded text-slate-300">Tailwind CSS</span>
+                    </div>
+            
+                    <!-- Jobdesk -->
+                    <p class="text-sm text-slate-400 border-t border-slate-700 pt-3">
+                        <strong>Jobdesk:</strong> Pembuatan Landing Page, Responsive Layout, Optimasi UI, Implementasi Animasi.
+                    </p>
+                </div>
+            </div>
+            
+    
+        </div>
+    </section>
+    
+    <script>
+    function scrollContainer(containerId, scrollAmount) {
+        const container = document.getElementById(containerId);
+        container.scrollBy({
+            left: scrollAmount,
+            behavior: 'smooth'
+        });
+    }
+    </script>
+    
+    
+    <!-- =========================================================================================
+         SECTION REELS INFORMASI & EDUKASI 
+         (Sama seperti sebelumnya, memastikan video link stabil)
+    ========================================================================================== -->
+    <section id="reels" class="py-24 relative overflow-hidden bg-gradient-to-b from-gray-900 to-brand-dark">
+        <!-- Decorative Glow -->
+        <div class="absolute right-0 top-1/4 w-96 h-96 bg-brand-secondary/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left Column: Description, Jobdesk, Tools -->
+                <div class="space-y-8 relative z-10">
+                    <div>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-emerald-500">
+                            Portofolio Video
+                        </span>
+                        <h2 class="text-3xl md:text-5xl font-bold leading-tight mb-4">
+                            Konten Reels <br> 
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-emerald-500">Informasi & Edukasi</span>
+                        </h2>
+                        <p class="text-lg text-gray-400 leading-relaxed border-l-4 border-teal-500 pl-4">
+                            Koleksi video portrait edukatif dan kreatif yang saya produksi sepenuhnya. Menggabungkan teknik storytelling visual yang menarik dengan penyampaian informasi yang padat dan jelas.
+                        </p>
+                    </div>
+
+                    <!-- Jobdesk Section -->
+                    <div class="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-2xl p-6">
+                        <h3 class="text-white font-semibold mb-4 flex items-center">
+                            <i class="fas fa-briefcase text-teal-400 mr-2"></i> Jobdesk & Peran
+                        </h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="flex items-center space-x-3 text-gray-300">
+                                <span class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center text-xs text-white"><i class="fas fa-user-tie"></i></span>
+                                <span class="text-sm">Talent / Host</span>
+                            </div>
+                            <div class="flex items-center space-x-3 text-gray-300">
+                                <span class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center text-xs text-white"><i class="fas fa-pen-fancy"></i></span>
+                                <span class="text-sm">Scriptwriting</span>
+                            </div>
+                            <div class="flex items-center space-x-3 text-gray-300">
+                                <span class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center text-xs text-white"><i class="fas fa-video"></i></span>
+                                <span class="text-sm">Videography</span>
+                            </div>
+                            <div class="flex items-center space-x-3 text-gray-300">
+                                <span class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center text-xs text-white"><i class="fas fa-laptop-code"></i></span>
+                                <span class="text-sm">Video Editing</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tools Section -->
+                    <div>
+                        <h3 class="text-gray-400 text-sm font-semibold uppercase tracking-wide mb-3">Tools & Software yang Digunakan</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-gray-300 text-sm font-medium flex items-center gap-2 hover:border-purple-500 transition-colors">
+                                <i class="fas fa-film text-purple-500"></i> Premiere Pro
+                            </span>
+                            <span class="px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-gray-300 text-sm font-medium flex items-center gap-2 hover:border-white transition-colors">
+                                <i class="fas fa-cut text-white"></i> CapCut
+                            </span>
+                            <span class="px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-gray-300 text-sm font-medium flex items-center gap-2 hover:border-blue-400 transition-colors">
+                                <i class="fas fa-palette text-blue-400"></i> Canva
+                            </span>
+                            <span class="px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-gray-300 text-sm font-medium flex items-center gap-2 hover:border-green-400 transition-colors">
+                                <i class="fas fa-table text-green-400"></i> Google Spreadsheet
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Instagram CTA -->
+                    <div class="pt-2">
+                        <a href="https://www.instagram.com/@2ikixi" target="_blank" class="inline-flex items-center group bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white px-6 py-3 rounded-full font-semibold transition-all shadow-lg shadow-pink-500/20 transform hover:-translate-y-1">
+                            <i class="fab fa-instagram text-xl mr-2"></i>
+                            Kunjungi Instagram @2ikixi
+                            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Video Slider (Phone Mockup Style) -->
+                <div class="relative w-full overflow-hidden">
+                    <!-- Gradient Fade for Slider Edges -->
+                    <div class="absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-brand-dark to-transparent z-20 pointer-events-none lg:hidden"></div>
+                    <div class="absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-brand-dark to-transparent z-20 pointer-events-none lg:hidden"></div>
+                
+                    <div class="relative">
+                        <!-- Container Scrollable -->
+                        <div id="video-carousel" class="flex overflow-x-auto snap-x snap-mandatory space-x-6 pb-8 pt-4 px-4" style="scroll-behavior: smooth;">
+                
+                            <!-- Video 1 -->
+                            <div class="snap-center flex-shrink-0 relative group">
+                                <div class="relative w-[280px] h-[500px] bg-black rounded-[2.5rem] border-[8px] border-gray-800 shadow-2xl overflow-hidden ring-1 ring-gray-700">
+                                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-gray-900 rounded-b-xl z-30"></div>
+                                    <video src="video/phising.mp4" class="w-full h-full object-cover" loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>
+                                    <button onclick="toggleMute(this)" class="absolute top-4 right-4 z-30 bg-gray-800/70 text-white px-2 py-1 rounded">🔊</button>
+                                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 to-transparent z-20">
+                                        <span class="text-xs font-bold text-red-500 bg-red-500/20 px-2 py-1 rounded">Informasi</span>
+                                        <p class="text-white font-medium mt-1">Video 1</p>
+                                    </div>
+                                </div>
+                            </div>
+                
+                            <!-- Video 2 -->
+                            <div class="snap-center flex-shrink-0 relative group">
+                                <div class="relative w-[280px] h-[500px] bg-black rounded-[2.5rem] border-[8px] border-gray-800 shadow-2xl overflow-hidden ring-1 ring-gray-700">
+                                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-gray-900 rounded-b-xl z-30"></div>
+                                    <video src="video/judi.mp4" class="w-full h-full object-cover" loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>
+                                    <button onclick="toggleMute(this)" class="absolute top-4 right-4 z-30 bg-gray-800/70 text-white px-2 py-1 rounded">🔊</button>
+                                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 to-transparent z-20">
+                                        <span class="text-xs font-bold text-red-500 bg-red-500/20 px-2 py-1 rounded">Informasi</span>
+                                        <p class="text-white font-medium mt-1">Video 2</p>
+                                    </div>
+                                </div>
+                            </div>
+                
+                            <!-- Video 3 -->
+                            <div class="snap-center flex-shrink-0 relative group">
+                                <div class="relative w-[280px] h-[500px] bg-black rounded-[2.5rem] border-[8px] border-gray-800 shadow-2xl overflow-hidden ring-1 ring-gray-700">
+                                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-gray-900 rounded-b-xl z-30"></div>
+                                    <video src="video/hoax.mp4" class="w-full h-full object-cover" loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>
+                                    <button onclick="toggleMute(this)" class="absolute top-4 right-4 z-30 bg-gray-800/70 text-white px-2 py-1 rounded">🔊</button>
+                                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 to-transparent z-20">
+                                        <span class="text-xs font-bold text-red-500 bg-red-500/20 px-2 py-1 rounded">Informasi</span>
+                                        <p class="text-white font-medium mt-1">Video 3</p>
+                                    </div>
+                                </div>
+                            </div>
+                
+                            <!-- Video 4 -->
+                            <div class="snap-center flex-shrink-0 relative group">
+                                <div class="relative w-[280px] h-[500px] bg-black rounded-[2.5rem] border-[8px] border-gray-800 shadow-2xl overflow-hidden ring-1 ring-gray-700">
+                                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-gray-900 rounded-b-xl z-30"></div>
+                                    <video src="video/rokok.mp4" class="w-full h-full object-cover" loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>
+                                    <button onclick="toggleMute(this)" class="absolute top-4 right-4 z-30 bg-gray-800/70 text-white px-2 py-1 rounded">🔊</button>
+                                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 to-transparent z-20">
+                                        <span class="text-xs font-bold text-red-500 bg-red-500/20 px-2 py-1 rounded">Informasi</span>
+                                        <p class="text-white font-medium mt-1">Video 4</p>
+                                    </div>
+                                </div>
+                            </div>
+                
+                            <!-- Video 5 -->
+                            <div class="snap-center flex-shrink-0 relative group">
+                                <div class="relative w-[280px] h-[500px] bg-black rounded-[2.5rem] border-[8px] border-gray-800 shadow-2xl overflow-hidden ring-1 ring-gray-700">
+                                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-gray-900 rounded-b-xl z-30"></div>
+                                    <video src="video/baca.mp4" class="w-full h-full object-cover" loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>
+                                    <button onclick="toggleMute(this)" class="absolute top-4 right-4 z-30 bg-gray-800/70 text-white px-2 py-1 rounded">🔊</button>
+                                    <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 to-transparent z-20">
+                                        <span class="text-xs font-bold text-red-500 bg-red-500/20 px-2 py-1 rounded">Informasi</span>
+                                        <p class="text-white font-medium mt-1">Video 5</p>
+                                    </div>
+                                </div>
+                            </div>
+                
+                        </div>
+                
+                        <!-- Tombol Scroll Kiri/Kanan -->
+                        <button onclick="scrollCarousel(-1)" class="absolute left-0 top-1/2 transform -translate-y-1/2 bg-gray-700/50 p-2 rounded-full text-white hover:bg-gray-700 z-30">&#10094;</button>
+                        <button onclick="scrollCarousel(1)" class="absolute right-0 top-1/2 transform -translate-y-1/2 bg-gray-700/50 p-2 rounded-full text-white hover:bg-gray-700 z-30">&#10095;</button>
+                    </div>
+                
+                    <style>
+                        #video-carousel::-webkit-scrollbar { display: none; }
+                        #video-carousel { -ms-overflow-style: none; scrollbar-width: none; }
+                    </style>
+                
+                    <script>
+                    function scrollCarousel(direction) {
+                        const carousel = document.getElementById('video-carousel');
+                        const scrollAmount = 300; 
+                        carousel.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+                    }
+                
+                    function toggleMute(button) {
+                        const video = button.closest('.group').querySelector('video');
+                        video.muted = !video.muted;
+                        button.textContent = video.muted ? '🔇' : '🔊';
+                    }
+                    </script>
+                </div>
+                
+
+            </div>
+        </div>
+    </section>
+<section id="reels-game" class="py-24 relative overflow-hidden bg-gradient-to-b from-brand-dark to-gray-900">
+    <!-- Decorative Glow -->
+    <div class="absolute left-0 top-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    
+            <!-- LEFT: Video Slider -->
+            <div class="relative w-full overflow-hidden order-1 lg:order-none">
+                <!-- Gradient Fade for Slider Edges -->
+                <div class="absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-brand-dark to-transparent z-20 pointer-events-none lg:hidden"></div>
+                <div class="absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-brand-dark to-transparent z-20 pointer-events-none lg:hidden"></div>
+    
+                <div class="relative">
+                    <div id="carousel-game" class="flex overflow-x-auto snap-x snap-mandatory space-x-6 pb-8 pt-4 px-4" style="scroll-behavior: smooth;">
+                        
+                        <!-- Game Video 1 -->
+                        <div class="snap-center flex-shrink-0 relative group">
+                            <div class="relative w-[280px] h-[500px] bg-black rounded-[2.5rem] border-[8px] border-gray-800 shadow-2xl overflow-hidden ring-1 ring-gray-700">
+                                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-gray-900 rounded-b-xl"></div>
+                                <video src="video/game1.mp4"
+                                       class="w-full h-full object-cover"
+                                       loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>
+                                <button onclick="toggleMute(this)" class="absolute top-4 right-4 z-30 bg-gray-800/70 text-white px-2 py-1 rounded">🔊</button>
+                                <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 to-transparent z-20">
+                                    <span class="text-xs font-bold text-blue-400 bg-blue-500/20 px-2 py-1 rounded">Game</span>
+                                    <p class="text-white font-medium mt-1">Video 1</p>
+                                </div>
+                            </div>
+                        </div>
+    
+                        <!-- Game Video 2 -->
+                        <div class="snap-center flex-shrink-0 relative group">
+                            <div class="relative w-[280px] h-[500px] bg-black rounded-[2.5rem] border-[8px] border-gray-800 shadow-2xl overflow-hidden ring-1 ring-gray-700">
+                                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-gray-900 rounded-b-xl"></div>
+                                <video src="video/game2.mp4"
+                                       class="w-full h-full object-cover"
+                                       loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>
+                                <button onclick="toggleMute(this)" class="absolute top-4 right-4 z-30 bg-gray-800/70 text-white px-2 py-1 rounded">🔊</button>
+                                <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 to-transparent z-20">
+                                    <span class="text-xs font-bold text-blue-400 bg-blue-500/20 px-2 py-1 rounded">Game</span>
+                                    <p class="text-white font-medium mt-1">Video 2</p>
+                                </div>
+                            </div>
+                        </div>
+    
+                        <!-- Game Video 3 -->
+                        <div class="snap-center flex-shrink-0 relative group">
+                            <div class="relative w-[280px] h-[500px] bg-black rounded-[2.5rem] border-[8px] border-gray-800 shadow-2xl overflow-hidden ring-1 ring-gray-700">
+                                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-gray-900 rounded-b-xl"></div>
+                                <video src="video/game3.mp4"
+                                       class="w-full h-full object-cover"
+                                       loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>
+                                <button onclick="toggleMute(this)" class="absolute top-4 right-4 z-30 bg-gray-800/70 text-white px-2 py-1 rounded">🔊</button>
+                                <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 to-transparent z-20">
+                                    <span class="text-xs font-bold text-blue-400 bg-blue-500/20 px-2 py-1 rounded">Game</span>
+                                    <p class="text-white font-medium mt-1">Video 3</p>
+                                </div>
+                            </div>
+                        </div>
+    
+                        <!-- Game Video 4 -->
+                        <div class="snap-center flex-shrink-0 relative group">
+                            <div class="relative w-[280px] h-[500px] bg-black rounded-[2.5rem] border-[8px] border-gray-800 shadow-2xl overflow-hidden ring-1 ring-gray-700">
+                                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-gray-900 rounded-b-xl"></div>
+                                <video src="video/game4.mp4"
+                                       class="w-full h-full object-cover"
+                                       loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>
+                                <button onclick="toggleMute(this)" class="absolute top-4 right-4 z-30 bg-gray-800/70 text-white px-2 py-1 rounded">🔊</button>
+                                <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 to-transparent z-20">
+                                    <span class="text-xs font-bold text-blue-400 bg-blue-500/20 px-2 py-1 rounded">Game</span>
+                                    <p class="text-white font-medium mt-1">Video 4</p>
+                                </div>
+                            </div>
+                        </div>
+    
+                        <!-- Game Video 5 -->
+                        <div class="snap-center flex-shrink-0 relative group">
+                            <div class="relative w-[280px] h-[500px] bg-black rounded-[2.5rem] border-[8px] border-gray-800 shadow-2xl overflow-hidden ring-1 ring-gray-700">
+                                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-gray-900 rounded-b-xl"></div>
+                                <video src="video/game5.mp4"
+                                       class="w-full h-full object-cover"
+                                       loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>
+                                <button onclick="toggleMute(this)" class="absolute top-4 right-4 z-30 bg-gray-800/70 text-white px-2 py-1 rounded">🔊</button>
+                                <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 to-transparent z-20">
+                                    <span class="text-xs font-bold text-blue-400 bg-blue-500/20 px-2 py-1 rounded">Game</span>
+                                    <p class="text-white font-medium mt-1">Video 5</p>
+                                </div>
+                            </div>
+                        </div>
+    
+                    </div>
+    
+                    <!-- Scroll Buttons -->
+                    <button onclick="scrollGame(-1)" class="absolute left-0 top-1/2 -translate-y-1/2 bg-gray-700/50 p-2 rounded-full text-white hover:bg-gray-700 z-30">&#10094;</button>
+                    <button onclick="scrollGame(1)" class="absolute right-0 top-1/2 -translate-y-1/2 bg-gray-700/50 p-2 rounded-full text-white hover:bg-gray-700 z-30">&#10095;</button>
+                </div>
+            </div>
+    
+            <style>
+            #carousel-game::-webkit-scrollbar { display: none; }
+            #carousel-game { -ms-overflow-style: none; scrollbar-width: none; }
+            </style>
+    
+            <script>
+            function scrollGame(direction) {
+                const c = document.getElementById('carousel-game');
+                c.scrollBy({ left: direction * 300, behavior: 'smooth' });
+            }
+    
+            function toggleMute(button) {
+                const video = button.closest('.group').querySelector('video');
+                video.muted = !video.muted;
+                button.textContent = video.muted ? '🔇' : '🔊';
+            }
+            </script>
+    
+            <!-- RIGHT: Description -->
+            <div class="space-y-8 relative z-10">
+                <div>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-indigo-600">Portofolio Game</span>
+                    <h2 class="text-3xl md:text-5xl font-bold leading-tight mb-4">
+                        Konten Reels <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-fuchsia-500">Game & Gameplay</span>
+                    </h2>
+                    <p class="text-lg text-gray-400 leading-relaxed border-l-4 border-purple-500 pl-4">
+                        Koleksi video gameplay, tutorial hero, dan konten edukasi game yang saya produksi.
+                        Dirancang dengan visual yang dinamis dan informasi yang mudah dipahami.
+                    </p>
+                </div>
+    
+                <!-- Jobdesk -->
+                <div class="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-2xl p-6">
+                    <h3 class="text-white font-semibold mb-4 flex items-center">
+                        <i class="fas fa-gamepad text-purple-400 mr-2"></i> Jobdesk & Peran
+                    </h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex items-center space-x-3 text-gray-300">
+                            <span class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center text-xs text-white"><i class="fas fa-user"></i></span>
+                            <span class="text-sm">Gameplay Capture</span>
+                        </div>
+                        <div class="flex items-center space-x-3 text-gray-300">
+                            <span class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center text-xs text-white"><i class="fas fa-microphone"></i></span>
+                            <span class="text-sm">Voice Over</span>
+                        </div>
+                        <div class="flex items-center space-x-3 text-gray-300">
+                            <span class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center text-xs text-white"><i class="fas fa-video"></i></span>
+                            <span class="text-sm">Video Editing</span>
+                        </div>
+                        <div class="flex items-center space-x-3 text-gray-300">
+                            <span class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center text-xs text-white"><i class="fas fa-film"></i></span>
+                            <span class="text-sm">Scriptwriting</span>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Tools Section -->
+                <div>
+                    <h3 class="text-gray-400 text-sm font-semibold uppercase tracking-wide mb-3">Tools & Software yang Digunakan</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-gray-300 text-sm font-medium flex items-center gap-2 hover:border-purple-500 transition-colors">
+                            <i class="fas fa-film text-purple-500"></i> Premiere Pro
+                        </span>
+                        <span class="px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-gray-300 text-sm font-medium flex items-center gap-2 hover:border-white transition-colors">
+                            <i class="fas fa-cut text-white"></i> CapCut
+                        </span>
+                        <span class="px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-gray-300 text-sm font-medium flex items-center gap-2 hover:border-blue-400 transition-colors">
+                            <i class="fas fa-palette text-blue-400"></i> Canva
+                        </span>
+                        <span class="px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-gray-300 text-sm font-medium flex items-center gap-2 hover:border-green-400 transition-colors">
+                            <i class="fas fa-table text-green-400"></i> Google Spreadsheet
+                        </span>
+                    </div>
+                </div>
+    
+                <!-- TikTok CTA -->
+                <div class="pt-2">
+                    <a href="https://www.tiktok.com/@mrwolu" target="_blank" 
+                       class="inline-flex items-center group 
+                              bg-gradient-to-r from-[#FE2C55] via-[#FF469F] to-[#25F4EE]
+                              hover:from-[#FF7388] hover:via-[#FF5CBF] hover:to-[#5CF7FF]
+                              text-white px-6 py-3 rounded-full font-semibold 
+                              transition-all shadow-lg shadow-pink-500/20 
+                              transform hover:-translate-y-1">
+                        <i class="fab fa-tiktok text-xl mr-2"></i>
+                        Kunjungi TikTok @mrwolu
+                        <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+    
+            </div>
+        </div>
+    </div>
+    
+</section>
+
+<!-- Portfolio Section (Grid Images) -->
+<section id="portfolio" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+            <div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-2">Galeri Portfolio Desain Grafis</h2>
+                <p class="text-gray-400">Kumpulan karya profesional dari berbagai kategori Desain Grafis.</p>
+            </div>
+            
+
+            <!-- Filter Buttons -->
+            <div class="mt-6 md:mt-0 flex flex-wrap gap-2">
+                <button class="filter-btn active px-4 py-2 rounded-full text-sm font-medium bg-white text-black" onclick="filterPortfolio('all', this)">Semua</button>
+
+                <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-800 text-gray-300" onclick="filterPortfolio('informasi', this)">Informasi & Edukasi</button>
+
+                <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-800 text-gray-300" onclick="filterPortfolio('game', this)">Game</button>
+
+                <!-- <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-800 text-gray-300" onclick="filterPortfolio('fitalenta', this)">PT Fitalenta</button> -->
+
+                <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-800 text-gray-300" onclick="filterPortfolio('design', this)">Desain Grafis</button>
+            </div>
+        </div>
+
+        <!-- Portfolio Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolio-grid">
+            
+            <div class="portfolio-item group relative overflow-hidden rounded-xl cursor-pointer aspect-[4/3]" data-category="informasi">
+                <img src="images/informasi.png" class="w-full h-full object-cover group-hover:scale-110 transition">
+                
+                <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-6 space-y-3">
+                    <span class="text-brand-accent text-sm font-bold uppercase">Carousel Informasi</span>
+                    <h3 class="text-xl text-white font-bold">Informasi Edukatif Carousel</h3>
+            
+                    <!-- Button Instagram -->
+                    <a href="https://instagram.com/2ikixi" 
+                       target="_blank" 
+                       class="text-xs w-fit border border-white px-3 py-1 rounded-full hover:bg-white hover:text-black transition">
+                       Lihat di Instagram <i class="fab fa-instagram ml-1"></i>
+                    </a>
+                </div>
+            
+            </div>
+            
+
+            <!-- Game -->
+            <div class="portfolio-item group relative overflow-hidden rounded-xl cursor-pointer aspect-[4/3]" data-category="game">
+                <img src="images/3.png" class="w-full h-full object-cover group-hover:scale-110 transition">
+                <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-6">
+                    <span class="text-brand-accent text-sm font-bold uppercase">Game</span>
+                    <h3 class="text-xl text-white font-bold">Informasi Seputar Game</h3>
+                    <a href="https://www.tiktok.com/@wrwolu" 
+                    target="_blank" 
+                    class="text-xs w-fit border border-white px-3 py-1 rounded-full hover:bg-white hover:text-black transition">
+                    Lihat di TikTok <i class="fab fa-tiktok ml-1"></i>
+                 </a>
+                </div>
+            </div>
+            <div class="portfolio-item group relative overflow-hidden rounded-xl cursor-pointer aspect-[4/3]" data-category="game">
+                <img src="images/4.png" class="w-full h-full object-cover group-hover:scale-110 transition">
+                <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-6">
+                    <span class="text-brand-accent text-sm font-bold uppercase">Game</span>
+                    <h3 class="text-xl text-white font-bold">Informasi Seputar Game</h3>
+                    <a href="https://www.tiktok.com/@wrwolu" 
+                    target="_blank" 
+                    class="text-xs w-fit border border-white px-3 py-1 rounded-full hover:bg-white hover:text-black transition">
+                    Lihat di TikTok <i class="fab fa-tiktok ml-1"></i>
+                 </a>
+                </div>
+            </div>
+            <div class="portfolio-item group relative overflow-hidden rounded-xl cursor-pointer aspect-[4/3]" data-category="game">
+                <img src="images/5.png" class="w-full h-full object-cover group-hover:scale-110 transition">
+                <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-6">
+                    <span class="text-brand-accent text-sm font-bold uppercase">Game</span>
+                    <h3 class="text-xl text-white font-bold">Informasi Seputar Game</h3>
+                    <a href="https://www.tiktok.com/@wrwolu" 
+                    target="_blank" 
+                    class="text-xs w-fit border border-white px-3 py-1 rounded-full hover:bg-white hover:text-black transition">
+                    Lihat di TikTok <i class="fab fa-tiktok ml-1"></i>
+                 </a>
+                </div>
+            </div>
+
+            <!-- PT Fitalenta -->
+            <!-- <div class="portfolio-item group relative overflow-hidden rounded-xl cursor-pointer aspect-[4/3]" data-category="fitalenta">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80" class="w-full h-full object-cover group-hover:scale-110 transition">
+                <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-6">
+                    <span class="text-brand-secondary text-sm font-bold uppercase">PT Fitalenta</span>
+                    <h3 class="text-xl text-white font-bold">Company Branding Fitalenta</h3>
+                </div>
+            </div> -->
+
+            <!-- Desain Grafis -->
+            <div class="portfolio-item group relative overflow-hidden rounded-xl cursor-pointer aspect-[4/3]" data-category="design">
+                <img src="images/desain.png" class="w-full h-full object-cover group-hover:scale-110 transition">
+                <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-6">
+                    <span class="text-brand-accent text-sm font-bold uppercase">Carousel Desain</span>
+                    <h3 class="text-xl text-white font-bold">Carousel Informasi Tutorial Desain</h3>
+                    
+                <a href="https://www.tiktok.com/@8rezky" 
+                target="_blank" 
+                class="text-xs w-fit border border-white px-3 py-1 rounded-full hover:bg-white hover:text-black transition">
+                Lihat di TikTok <i class="fab fa-tiktok ml-1"></i>
+             </a>
+                </div>
+
+            </div>
+
+            <div class="portfolio-item group relative overflow-hidden rounded-xl cursor-pointer aspect-[4/3]" data-category="design">
+                <img src="images/6.png" class="w-full h-full object-cover group-hover:scale-110 transition">
+                <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-6">
+                    <span class="text-brand-accent text-sm font-bold uppercase">Poster Desain</span>
+                    <h3 class="text-xl text-white font-bold"></h3>
+                    
+                    <a href="https://instagram.com/ig_sensa" 
+                       target="_blank" 
+                       class="text-xs w-fit border border-white px-3 py-1 rounded-full hover:bg-white hover:text-black transition">
+                       Lihat di Instagram <i class="fab fa-instagram ml-1"></i>
+                    </a>
+                </div>
+            
+
+            </div>
+
+            <div class="portfolio-item group relative overflow-hidden rounded-xl cursor-pointer aspect-[4/3]" data-category="design">
+                <img src="images/7.png" class="w-full h-full object-cover group-hover:scale-110 transition">
+                <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-6">
+                    <span class="text-brand-accent text-sm font-bold uppercase">Poster Desain</span>
+                    <h3 class="text-xl text-white font-bold"></h3>
+                    
+                    <a href="https://instagram.com/ig_sensa" 
+                       target="_blank" 
+                       class="text-xs w-fit border border-white px-3 py-1 rounded-full hover:bg-white hover:text-black transition">
+                       Lihat di Instagram <i class="fab fa-instagram ml-1"></i>
+                    </a>
+                </div>
+            
+
+            </div>
+            <div class="portfolio-item group relative overflow-hidden rounded-xl cursor-pointer aspect-[4/3]" data-category="design">
+                <img src="images/8.png" class="w-full h-full object-cover group-hover:scale-110 transition">
+                <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-6">
+                    <span class="text-brand-accent text-sm font-bold uppercase">Poster Desain</span>
+                    <h3 class="text-xl text-white font-bold"></h3>
+                    
+                    <a href="https://instagram.com/ig_sensa" 
+                       target="_blank" 
+                       class="text-xs w-fit border border-white px-3 py-1 rounded-full hover:bg-white hover:text-black transition">
+                       Lihat di Instagram <i class="fab fa-instagram ml-1"></i>
+                    </a>
+                </div>
+            
+
+            </div>
+            <div class="portfolio-item group relative overflow-hidden rounded-xl cursor-pointer aspect-[4/3]" data-category="design">
+                <img src="images/9.png" class="w-full h-full object-cover group-hover:scale-110 transition">
+                <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition flex flex-col justify-end p-6">
+                    <span class="text-brand-accent text-sm font-bold uppercase">Poster Desain</span>
+                    <h3 class="text-xl text-white font-bold"></h3>
+                    
+                    <a href="https://instagram.com/ig_sensa" 
+                       target="_blank" 
+                       class="text-xs w-fit border border-white px-3 py-1 rounded-full hover:bg-white hover:text-black transition">
+                       Lihat di Instagram <i class="fab fa-instagram ml-1"></i>
+                    </a>
+                </div>
+            
+
+            </div>
+
+        </div>
+        
+    </div>
+    
+</section>
+
+<!-- =======================
+        FOOTER SECTION
+========================= -->
+<footer id="footer" class="bg-gradient-to-b from-gray-900 to-brand-dark pt-16 pb-10 mt-20 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+
+            <!-- BRAND -->
+            <div>
+                <h3 class="text-2xl font-bold text-white">Rezky Maulana</h3>
+                <p class="text-gray-400 mt-3 leading-relaxed">
+                    Video Editor • Web Developer • Graphic Designer.<br>
+                    Fokus pada karya profesional, konten berkualitas, dan layanan terbaik.
+                </p>
+
+                <!-- Social Icons -->
+                <div class="flex gap-4 mt-5">
+                    <a href="https://www.instagram.com/2ikixi" target="_blank" class="text-gray-400 hover:text-white text-xl">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@mrwolu" target="_blank" class="text-gray-400 hover:text-white text-xl">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="mailto:rezkymr17a@gmail.com" class="text-gray-400 hover:text-white text-xl">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- SERVICES -->
+            <div>
+                <h4 class="text-white font-semibold text-lg mb-4">Layanan</h4>
+                <ul class="space-y-3 text-gray-400">
+                    <li>• Pembuatan Website</li>
+                    <li>• Editing Video (Reels)</li>
+                    <li>• Desain Grafis (Feed, Poster)</li>
+                    <li>• Pengelolaan Konten Sosial Media</li>
+                </ul>
+            </div>
+
+            <!-- CONTACT -->
+            <div>
+                <h4 class="text-white font-semibold text-lg mb-4">Kontak</h4>
+                <ul class="space-y-3 text-gray-400">
+                    <li class="flex items-center gap-3">
+                        <i class="fas fa-envelope text-purple-400"></i>
+                        rezkymr17a@gmai.com
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fas fa-phone text-purple-400"></i>
+                        +62 85158793440
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fas fa-map-marker-alt text-purple-400"></i>
+                        Indramayu, Indonesia
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Divider -->
+        <div class="border-t border-white/10 mt-12 pt-6 text-center">
+            <p class="text-gray-500 text-sm">
+                © 2025 Rezky Maulana — All Rights Reserved.
+            </p>
+        </div>
+    </div>
+</footer>
+
+
+<script>
+function filterPortfolio(category, btn) {
+    const items = document.querySelectorAll('.portfolio-item');
+    const buttons = document.querySelectorAll('.filter-btn');
+    
+    // Update active button
+    buttons.forEach(b => b.classList.remove('active', 'bg-white', 'text-black'));
+    btn.classList.add('active', 'bg-white', 'text-black');
+
+    items.forEach(item => {
+        if (category === 'all' || item.dataset.category === category) {
+            item.classList.remove('hidden');
+            item.classList.add('block');
+        } else {
+            item.classList.add('hidden');
+        }
+    });
+}
+</script>
+
+
+
+
+
+    <!-- JavaScript Script -->
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+                navbar.classList.replace('bg-brand-dark/90', 'bg-brand-dark/95');
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.classList.replace('bg-brand-dark/95', 'bg-brand-dark/90');
+            }
+        });
+
+        function filterPortfolio(category, btn) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(b => {
+                b.classList.remove('active', 'bg-white', 'text-black');
+                b.classList.add('bg-gray-800', 'text-gray-300');
+            });
+            btn.classList.remove('bg-gray-800', 'text-gray-300');
+            btn.classList.add('bg-white', 'text-black');
+
+            const items = document.querySelectorAll('.portfolio-item');
+            
+            items.forEach(item => {
+                const itemCategory = item.getAttribute('data-category');
+                
+                if (category === 'all' || itemCategory === category) {
+                    item.classList.remove('hide');
+                    item.classList.add('show');
+                    item.style.display = 'block'; 
+                } else {
+                    item.classList.remove('show');
+                    item.classList.add('hide');
+                    setTimeout(() => {
+                        if(item.classList.contains('hide')) item.style.display = 'none';
+                    }, 500);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
